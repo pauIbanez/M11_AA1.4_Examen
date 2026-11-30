@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
@@ -13,7 +14,7 @@ public class EnemyController : MonoBehaviour
     public Transform player;
     public Animator animator;
 
-    
+    public event Action<EnemyController> OnDeath;
 
     private void Awake()
     {
@@ -21,6 +22,7 @@ public class EnemyController : MonoBehaviour
     }
     private void Update()
     {
+        if (!player) return;
         Vector3 relativePos = player.position - transform.position;
         Quaternion toRotation = Quaternion.LookRotation(relativePos);
         transform.rotation = Quaternion.Lerp(transform.rotation, toRotation, 1 * Time.deltaTime);
@@ -49,7 +51,7 @@ public class EnemyController : MonoBehaviour
         {
             rb.isKinematic = false;
         }
-
+        OnDeath?.Invoke(this);
         Destroy(this);
     }
 

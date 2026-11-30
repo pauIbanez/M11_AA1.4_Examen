@@ -1221,6 +1221,11 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
+--- !u!95 &2267433374670814809 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: e667cb9eace420846b5336b1ad0f9acd, type: 3}
+  m_PrefabInstance: {fileID: 5628689253918491592}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2907622854966300989 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1854097003725974795, guid: e667cb9eace420846b5336b1ad0f9acd, type: 3}
@@ -1492,7 +1497,7 @@ MonoBehaviour:
   speed: 5
   stoppingDistance: 3
   player: {fileID: 0}
-  animator: {fileID: 0}
+  animator: {fileID: 2267433374670814809}
 --- !u!1 &6107911781651560435 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7287186578875780037, guid: e667cb9eace420846b5336b1ad0f9acd, type: 3}
