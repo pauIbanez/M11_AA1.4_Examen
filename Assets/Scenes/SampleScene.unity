@@ -3132,7 +3132,7 @@ MonoBehaviour:
   mask:
     serializedVersion: 2
     m_Bits: 247
-  knockbackForce: 25
+  knockbackForce: 5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -33,7 +33,6 @@ public class EnemyController : MonoBehaviour
         Vector3 relativePos = player.position - transform.position;
 
         float vel = speed;
-        Debug.Log(Vector3.Distance(player.position, transform.position));
         if (Vector3.Distance(player.position, transform.position) < stoppingDistance) vel = relativePos.magnitude; // Correct is lerp speed with the proportion of distance by 3 as time
         animator.SetFloat("Velocity", Mathf.Clamp(vel, 0, speed)); // Ta feo y costoso
     }
@@ -43,7 +42,16 @@ public class EnemyController : MonoBehaviour
         GetComponent<Rigidbody>().isKinematic = true;
         animator.enabled = false;
         GetComponent<Collider>().enabled = false;
-        GetComponentsInChildren<Rigidbody>().Select(r => r.isKinematic = true);
+
+        Rigidbody[] rbs = GetComponentsInChildren<Rigidbody>(true);
+        Debug.Log(rbs.Length);
+        foreach (var rb in rbs)
+        {
+            rb.isKinematic = false;
+        }
+
         Destroy(this);
     }
+
+
 }

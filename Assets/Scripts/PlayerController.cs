@@ -24,7 +24,7 @@ public class PlayerController : MonoBehaviour
     {
 
         Vector3 dir = InputManager.input.Player.Move.ReadValue<Vector2>().normalized;
-        transform.Translate(new Vector3(dir.x, 0, dir.y) * speed * Time.deltaTime);
+        transform.position += (new Vector3(dir.x, 0, dir.y) * speed * Time.deltaTime);
     }
 
     private void UpdateTarget()
