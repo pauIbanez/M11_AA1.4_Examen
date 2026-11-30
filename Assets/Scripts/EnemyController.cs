@@ -32,7 +32,8 @@ public class EnemyController : MonoBehaviour
         Vector3 relativePos = player.position - transform.position;
 
         float vel = speed;
-        if (Vector3.Distance(player.position, transform.position) < stoppingDistance) vel = relativePos.magnitude;
+        Debug.Log(Vector3.Distance(player.position, transform.position));
+        if (Vector3.Distance(player.position, transform.position) < stoppingDistance) vel = relativePos.magnitude; // Correct is lerp speed with the proportion of distance by 3 as time
         animator.SetFloat("Velocity", Mathf.Clamp(vel, 0, speed)); // Ta feo y costoso
     }
 
