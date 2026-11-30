@@ -20,6 +20,17 @@ public class RaycastGun : MonoBehaviour
 
             line.SetPosition(0, transform.position);
             line.SetPosition(1, transform.position + transform.forward * 1000);
+
+            RaycastHit hit;
+            if (Physics.Raycast(transform.position, transform.forward, out hit, 100, mask))
+            {
+                Debug.Log(hit.rigidbody);
+                if (hit.rigidbody) hit.rigidbody.AddForceAtPosition(hit.normal * -knockbackForce, hit.point, ForceMode.Impulse);
+
+                if (hit.collider.tag != "Enemy") return;
+
+                hit.collider.GetComponent<EnemyController>().Kill();
+            }
         }
     }
 }
