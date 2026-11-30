@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
 
@@ -39,6 +40,10 @@ public class EnemyController : MonoBehaviour
 
     public void Kill()
     {
-
+        GetComponent<Rigidbody>().isKinematic = true;
+        animator.enabled = false;
+        GetComponent<Collider>().enabled = false;
+        GetComponentsInChildren<Rigidbody>().Select(r => r.isKinematic = true);
+        Destroy(this);
     }
 }

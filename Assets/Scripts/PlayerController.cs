@@ -33,7 +33,7 @@ public class PlayerController : MonoBehaviour
         if (enemies.Length == 0) target = transform;
 
         float closestDist = float.MaxValue;
-        foreach (GameObject enemy in enemies)
+        foreach (GameObject enemy in enemies) // No checko isDead 
         {
             if(target == null)
             {
